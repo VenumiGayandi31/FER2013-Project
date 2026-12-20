@@ -16,6 +16,6 @@ Install the Python dependencies with:
 python -m pip install -r requirements.txt
 ```
 # Contributions of the group members(3)
-member 1 - 
+Member 1 - 
 Gunawardana Gunawardana -10967304 (Github-username-VenumiGayandi31)- Dataset exploration and developing CNN baseline .
 
