@@ -1,0 +1,24 @@
+{
+  "experiment": "combined_minus_dropout",
+  "classes": [
+    "angry",
+    "disgust",
+    "fear",
+    "happy",
+    "neutral",
+    "sad",
+    "surprise"
+  ],
+  "img_size": 48,
+  "grayscale": true,
+  "normalize_mean": 0.5,
+  "normalize_std": 0.5,
+  "model_kwargs": {
+    "conv_dropout": 0.0,
+    "fc_dropout": 0.0,
+    "batch_norm": true,
+    "fc_batch_norm": true
+  },
+  "val_accuracy": 0.5823754789272031,
+  "val_macro_f1": 0.5114429177406749
+}

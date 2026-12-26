@@ -19,3 +19,6 @@ results/confusion_matrix/*
 !results/confusion_matrix/.gitkeep
 results/comparison/*
 !results/comparison/.gitkeep
+
+# Task 2: decoded-image cache (rebuilt automatically)
+cache/
