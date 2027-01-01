@@ -15,9 +15,57 @@ Install the Python dependencies with:
 ```bash
 python -m pip install -r requirements.txt
 ```
+
+## Real-time webcam application (Task 3)
+
+Detects faces from the webcam and shows the predicted expression with a
+confidence score.
+
+### Setup (Windows)
+
+```bash
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### Run
+
+Run this from the project root folder:
+
+```bash
+.venv\Scripts\python.exe -m src.webcam
+```
+
+Click the video window and press `q` to quit.
+
+### Troubleshooting
+
+- **Could not open / read from the webcam:** close other apps that use the camera.
+- **Blank image:** turn off the laptop's camera privacy key or shutter.
+- **"Application Control policy has blocked this file" (scikit-learn):** run
+  `.venv\Scripts\python.exe -m pip install "scikit-learn==1.8.0"`
+- **TensorFlow fails to install:** the webcam app does not use it. Install the
+  other packages in `requirements.txt` without it.
+
+Predictions are classifications of visible expressions, not a judgement of
+how a person really feels.
+
 # Contributions of the group members(3)
 member 1 - 
 Gunawardana Gunawardana -10967304 (Github-username-VenumiGayandi31)- Dataset exploration and developing CNN baseline .
+
+## Member 3 - Real-time webcam application
+
+Welikala Welikala - 10967223 (GitHub: Isumi114)
+
+- Webcam capture and face detection (OpenCV Haar Cascade)
+- Face crop and preprocessing (48x48, same as training)
+- Real-time prediction with confidence score
+- Label smoothing over the last 5 frames
+- Error messages when the webcam cannot be opened or read
+
+Files: `src/webcam.py`, `src/face_detection.py`, `src/preprocessing.py`,
+`src/inference.py`, `requirements.txt`
 
 
 # Task 2 – Model Improvement and Ablation Study
