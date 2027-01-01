@@ -1,12 +1,12 @@
 """Webcam inference entry point."""
 import cv2
 from src.face_detection import detect_faces
-from src.preprocessing import load_config,prepare_face
+from src.preprocessing import prepare_face
+from src.inference import load_model, predict_face
 cap = cv2.VideoCapture(0)
 print(cap.isOpened())
 
-cfg = load_config()
-
+model, cfg = load_model()
 
 while True:
     ret, frame = cap.read()
@@ -17,8 +17,7 @@ while True:
     for (x, y, w, h) in faces:
         cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
         face_tensor = prepare_face(gray, x, y, w, h, cfg)
-        print(face_tensor.shape)
-        label, confidence = "happy", 0.80  # TEMP: replace with real model
+        label, confidence = predict_face(model, face_tensor, cfg)
         text = f"{label} {confidence:.0%}"
         cv2.putText(frame, text, (x, y - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
     cv2.imshow("Webcam", frame)
